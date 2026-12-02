@@ -1,8 +1,11 @@
 {
-    "name": "node-red-contrib-tdengine",
+    "name": "node-red-contrib-iotdb",
     "version": "0.0.5",
-    "description": "",
+    "description": "Node-RED nodes for Apache IoTDB",
     "main": "tdengine.js",
+    "scripts": {
+        "test": "node --test test/iotdb.test.js"
+    },
     "repository": {
         "type": "git",
         "url": "git+https://github.com/kevinpan45/node-red-contrib-tdengine.git"
@@ -10,16 +13,18 @@
     "author": "kevinpan45@163.com",
     "license": "ISC",
     "dependencies": {
-        "axios": "1.13.5"
+        "axios": "1.13.5",
+        "json-bigint": "^1.0.0"
     },
     "node-red": {
         "nodes": {
-            "tdengine": "tdengine.js"
+            "iotdb": "iotdb.js"
         }
     },
     "keywords": [
         "node-red",
-        "tdengine"
+        "iotdb",
+        "apache-iotdb"
     ],
     "devDependencies": {
         "node-red": "4.0.5"

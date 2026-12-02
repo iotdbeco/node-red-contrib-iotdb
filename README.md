@@ -1,47 +1,42 @@
-This repositry create a custom Node-Red node for configing TDEngine server connection and execute SQL from preview node msg.payload
-## Design
-Use Taos data restful API to commit SQL, API call like
+# Node-RED IoTDB Nodes
 
+This package provides Node-RED nodes for connecting to Apache IoTDB and
+executing SQL queries through the REST API.
+
+## Install
+
+Install this package into the Node-RED user directory using the palette manager
+or the standard Node-RED package installation workflow. Restart Node-RED after
+installation.
+
+## Configure
+
+Add an **IoTDB query** node and create an **IoTDB server** configuration. Set
+the REST host and port (default `18080`), HTTP or HTTPS, SQL model (`Tree` or
+`Table`), username, password, request timeout, and maximum query row count.
+
+Connect an Inject or Function node. The query node accepts a SQL string in
+`msg.payload`, an object containing a string `msg.payload.sql`, or SQL entered
+in the node editor. The IoTDB response replaces `msg.payload`.
+
+Tree requests use REST v2 endpoints `/rest/v2/query` and `/rest/v2/nonQuery`.
+Table requests use REST v1 endpoints `/rest/table/v1/query` and
+`/rest/table/v1/nonQuery`; the selected database is sent with every request.
+Read statements are routed to the query endpoint and other statements to the
+non-query endpoint. Set `msg.iotdb.action` to `query` or `nonQuery` to override
+the classification.
+
+For Table requests, set the database in the node or override it with
+`msg.database` or `msg.iotdb.database`. Tree SQL uses fully qualified paths and
+does not send a database field. Transport, HTTP, server, malformed-response,
+and timeout errors use Node-RED's standard error path. Credentials are stored
+by Node-RED's credential mechanism.
+
+## Tests
+
+The local tests use a temporary HTTP server and require no running IoTDB
+instance:
+
+```sh
+npm test
 ```
-curl -H 'Authorization: Basic <TOKEN>' -d '<SQL>' <ip>:<PORT>/rest/sql/[db_name]
-```
-
-Input options:
-* DB Server: Setup server connection or select a exist server
-* DB Name: Database to execute SQL
-
-Use [axios](https://axios-http.com/) to call http request
-
-## Usage
-
-1. Start Node-Red
-2. Install TDEngine node
-3. Add "taos query" node to workspace from palette 
-4. Setup a TDEngine server and database name
-5. Add function or other node to create SQL, put SQL into msg.payload
-6. Link to "taos query" node
-
-### Demo
-1. Start Node-Red by docker
-
-```
-docker run -it -p 1880:1880 -v node_red_data:/data --name mynodered nodered/node-red
-```
-
-2. Import sample flow "demo/flow.json"
-
-![import-flow](demo/ImportFlow.png)
-
-3. Install TDEngine node by name "node-red-contrib-tdengine", current version is 0.0.2
-
-![alt](demo/InstallTDEngineNode.png)
-
-4. Modify your TDEngine server config
-
-![alt](demo/ModifyServerConfig.png)
-
-5. Edit test SQL
-
-![alt](demo/EditTestSQL.png)
-
-6. Start flow by click Inject node
